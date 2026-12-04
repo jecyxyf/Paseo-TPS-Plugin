@@ -16,7 +16,10 @@ This plugin is licensed under the MIT License (see [LICENSE](../LICENSE)).
 
 3. **Orca TPS Plugin**
    - Project: [jecyxyf/Orca-TPS-Plugin](https://github.com/jecyxyf/Orca-TPS-Plugin)
-   - Scope: Panel HTML, styles and animations, logo, provider icons, translations, local log parsing, and usage aggregation.
+   - Scope: Panel HTML, styles and animations, provider icons, translations, local log parsing, and usage aggregation.
    - Panel and assets: [v1.6.8](https://github.com/jecyxyf/Orca-TPS-Plugin/tree/v1.6.8).
    - License: [MIT](../server/orca/LICENSE)
    - Language menu flag images: [Flagpedia](https://flagpedia.net/)
+
+4. **Paseo**
+   - The TPS panel logo is based on the [Paseo application icon](https://github.com/getpaseo/paseo).

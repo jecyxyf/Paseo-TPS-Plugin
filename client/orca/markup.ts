@@ -1212,13 +1212,13 @@ export const markup = `<!doctype html>
       <div class="panel-brand">
         <h1 class="panel-title" id="panel-title">
           <a class="panel-title-link" id="panel-repo-link" data-testid="panel-repo-link"
-             href="https://github.com/jecyxyf/Orca-TPS-Plugin" target="_blank" rel="noopener noreferrer" data-i18n-title="open-repository">
+             href="https://github.com/jecyxyf/Paseo-TPS-Plugin" target="_blank" rel="noopener noreferrer" data-i18n-title="open-repository">
             <img class="panel-logo" src="${panelLogo}" alt="">TPS Plugin
           </a>
           <span id="panel-version" class="panel-version" hidden></span>
         </h1>
         <a class="panel-star-link" id="panel-star-link" data-testid="panel-star-link"
-           href="https://github.com/jecyxyf/Orca-TPS-Plugin" target="_blank" rel="noopener noreferrer"
+           href="https://github.com/jecyxyf/Paseo-TPS-Plugin" target="_blank" rel="noopener noreferrer"
            data-i18n-title="star-repository" data-i18n-aria-label="star-repository">
           <svg class="panel-star-svg" viewBox="0 0 24 24" aria-hidden="true">
             <path class="star-core" d="M12 3.2 14.6 8.5l5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8Z"/>
