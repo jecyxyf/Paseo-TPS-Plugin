@@ -1,12 +1,13 @@
 import type { PluginHandlerContext } from "@getpaseo/plugin/server";
-import type { PaseoAgent } from "@getpaseo/client";
 import { isSessionHarness } from "./orca/harnesses.mjs";
 import type { Session } from "./records.ts";
 
+type AgentHandle = ReturnType<PluginHandlerContext["paseo"]["agents"]["ref"]>;
+type AgentSnapshot = NonNullable<Awaited<ReturnType<AgentHandle["refresh"]>>>["agent"];
 type Workspace = { name: string | null; directory: string | null; sessions: Session[] };
 const empty: Workspace = { name: null, directory: null, sessions: [] };
 
-export function sessionFromAgent(agent: Pick<PaseoAgent, "workspaceId" | "provider" | "persistence" | "runtimeInfo">, workspaceId: string): Session | null {
+export function sessionFromAgent(agent: Pick<AgentSnapshot, "workspaceId" | "provider" | "persistence" | "runtimeInfo">, workspaceId: string): Session | null {
   if (agent.workspaceId !== workspaceId) return null;
   const { persistence, runtimeInfo } = agent;
   const provider = (persistence?.provider || runtimeInfo?.provider || agent.provider).replace(/^agy$/, "antigravity");
