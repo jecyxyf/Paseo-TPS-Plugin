@@ -1,9 +1,48 @@
 // Orca TPS Plugin v1.6.8 (MIT), 98303ff6ead02d3f1355ad576c2e0f3c1691ad5f. See THIRD_PARTY_NOTICES.md.
 
-// Run the original scripts in the panel's own document. Only this frame
-// receives the adapter because the host application's window is unrelated.
 export function mount(window, document, orca, localStorage) {
+    // The sandbox blocks frame timers. The imported scripts run in the host,
+    // so use its timers and release them when the frame is removed.
+    const timeouts = new Set();
+    const intervals = new Set();
+    function setTimeout(callback, delay) {
+      const id = globalThis.setTimeout(() => {
+        timeouts.delete(id);
+        callback();
+      }, delay);
+      timeouts.add(id);
+      return id;
+    }
+    function clearTimeout(id) {
+      if (timeouts.delete(id)) globalThis.clearTimeout(id);
+    }
+    function setInterval(callback, delay) {
+      const id = globalThis.setInterval(callback, delay);
+      intervals.add(id);
+      return id;
+    }
+    function clearInterval(id) {
+      if (intervals.delete(id)) globalThis.clearInterval(id);
+    }
+
     window.orca = orca;
+    function dispose() {
+      window.dispatchEvent(new window.Event('pagehide'));
+      for (const id of timeouts) clearTimeout(id);
+      for (const id of intervals) clearInterval(id);
+      delete window.orca;
+    }
+
+    try {
+      runPanelScripts(window, document, localStorage, { setTimeout, clearTimeout, setInterval, clearInterval });
+    } catch (error) {
+      dispose();
+      throw error;
+    }
+    return dispose;
+}
+
+function runPanelScripts(window, document, localStorage, { setTimeout, clearTimeout, setInterval, clearInterval }) {
     const { AbortController, Blob, Event, FileReader, Image, IntersectionObserver, MutationObserver,
       ResizeObserver, indexedDB: frameDatabase, performance } = window;
     const indexedDB = frameDatabase && {
@@ -13,10 +52,6 @@ export function mount(window, document, orca, localStorage) {
     };
     const requestAnimationFrame = window.requestAnimationFrame.bind(window);
     const cancelAnimationFrame = window.cancelAnimationFrame.bind(window);
-    const setTimeout = window.setTimeout.bind(window);
-    const clearTimeout = window.clearTimeout.bind(window);
-    const setInterval = window.setInterval.bind(window);
-    const clearInterval = window.clearInterval.bind(window);
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const byId = id => document.getElementById(id);
@@ -1584,8 +1619,4 @@ export function mount(window, document, orca, localStorage) {
     })();
 
     document.dispatchEvent(new Event('DOMContentLoaded'));
-    return () => {
-      window.dispatchEvent(new Event('pagehide'));
-      delete window.orca;
-    };
 }
