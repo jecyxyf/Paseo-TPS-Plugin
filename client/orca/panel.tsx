@@ -13,7 +13,7 @@ import { flags } from "./assets.ts";
 import type { OrcaBridge } from "./runtime.mjs";
 
 const translations = defineTranslations({ resources: { en: { name: "TPS Plugin" } } });
-const version = "0.0.1";
+const version = "0.0.2";
 const options = languages.map((code) => ({ code, name: languageName(code), flag: flags[code] }));
 const icons = sprite.replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g, "");
 type Current = output<typeof currentRpc.output>;
