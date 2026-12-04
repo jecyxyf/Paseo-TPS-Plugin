@@ -28,16 +28,16 @@ Paseo TPS Plugin 在 Paseo 右侧栏显示 AI 请求的 Token 用量和生成速
 
 在 Paseo 工作区右侧栏的 **文件**、**更改** 旁打开 **TPS**，即可切换 **当前数据**、**个人统计**和 **天梯榜**。
 
-*下方动图和截图来自 Orca TPS Plugin v1.6.8，使用示例数据，用于展示本项目移植的动效与设置。 [上游预览素材](https://github.com/jecyxyf/Orca-TPS-Plugin/tree/v1.6.8/assets/readme/zh-CN)*
+*下方截图来自 Orca TPS Plugin v1.6.8，使用示例数据，用于展示本项目移植的界面与设置。 [上游预览素材](https://github.com/jecyxyf/Orca-TPS-Plugin/tree/v1.6.8/assets/readme/zh-CN)*
 
 <table>
   <tr>
     <td width="33%" align="center">
-      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/current-data.gif" width="100%" alt="当前数据动态示例，展示新请求卡片特效与速度指标"><br>
+      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/current-data.jpg" width="270" alt="当前数据示例，展示请求卡片与速度指标"><br>
       <sub><b>当前数据</b></sub>
     </td>
     <td width="33%" align="center">
-      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/personal-stats.gif" width="100%" alt="个人统计动态示例，展示数字滚动、增量高亮和星图闪烁"><br>
+      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/personal-stats.jpg" width="270" alt="个人统计示例，展示用量汇总、模型占比条和活跃星图"><br>
       <sub><b>个人统计</b></sub>
     </td>
     <td width="33%" align="center">
