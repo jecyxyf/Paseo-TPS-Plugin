@@ -1,0 +1,6 @@
+{
+  "id": "tps-plugin",
+  "name": "TPS Plugin",
+  "description": "Local request speed and token usage in the Paseo workspace Explorer.",
+  "requirements": { "paseo": ">=0.19.1" }
+}
