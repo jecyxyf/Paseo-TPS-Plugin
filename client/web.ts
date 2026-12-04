@@ -1,4 +1,7 @@
 import { Platform } from "react-native";
+import { defaultDisplay, type Appearance } from "../shared/contracts.ts";
+import { markup } from "./orca/markup.ts";
+import { mount, type OrcaBridge, type ThemeStorage } from "./orca/runtime.mjs";
 
 type ImageFile = { name: string; type: string; size: number; arrayBuffer(): Promise<ArrayBuffer> };
 type FileInput = {
@@ -8,14 +11,98 @@ type FileInput = {
   addEventListener(name: "change" | "cancel", listener: () => void): void;
   click(): void;
 };
-declare const document: { createElement(tag: "input"): FileInput };
-declare const window: { localStorage: { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }; btoa(value: string): string };
+type FrameDocument = { documentElement: { classList: { add(name: string): void } } };
+type Frame = {
+  title: string;
+  clientWidth: number;
+  clientHeight: number;
+  srcdoc: string;
+  style: { cssText: string };
+  contentWindow: unknown;
+  contentDocument: FrameDocument | null;
+  onload: (() => void) | null;
+  setAttribute(name: string, value: string): void;
+  remove(): void;
+};
+declare const document: {
+  createElement(tag: "input"): FileInput;
+  createElement(tag: "iframe"): Frame;
+};
+declare const window: { localStorage: ThemeStorage; btoa(value: string): string };
 
 const key = "paseo:tps-plugin:background";
 const formats: Record<string, string> = { svg: "image/svg+xml", jpg: "image/jpeg", jpeg: "image/jpeg",
   png: "image/png", webp: "image/webp", gif: "image/gif" };
 
 export const canPickBackground = Platform.OS === "web";
+
+export type ColorScheme = "light" | "dark";
+
+export function mountOrcaPanel(element: unknown, bridge: OrcaBridge, getScheme: () => ColorScheme,
+  appearance: Appearance | undefined, onFailure: () => void) {
+  if (!canPickBackground || !element) return onFailure();
+  const parent = element as { appendChild(node: Frame): void };
+  const frame = document.createElement("iframe");
+  frame.title = "TPS Plugin";
+  frame.setAttribute("sandbox", "allow-same-origin");
+  frame.style.cssText = "display:block;width:100%;height:100%;border:0";
+  frame.srcdoc = markup;
+  let stop: (() => void) | undefined;
+  frame.onload = () => {
+    try {
+      const frameDocument = frame.contentDocument;
+      if (!frameDocument || !frame.contentWindow) throw new Error("TPS panel document is unavailable");
+      frameDocument.documentElement.classList.add(getScheme());
+      stop = mount(frame.contentWindow, frameDocument, bridge, panelStorage(appearance, frame));
+    } catch (error) {
+      console.warn("TPS panel could not start", error);
+      onFailure();
+    }
+  };
+  parent.appendChild(frame);
+  return () => {
+    frame.onload = null;
+    stop?.();
+    frame.remove();
+  };
+}
+
+const storagePrefix = "paseo:tps-plugin:orca:";
+function panelStorage(appearance: Appearance | undefined, frame: Frame): ThemeStorage {
+  const storage: ThemeStorage = {
+    getItem: (name) => window.localStorage.getItem(storagePrefix + name),
+    setItem: (name, value) => window.localStorage.setItem(storagePrefix + name, value),
+    removeItem: (name) => window.localStorage.removeItem(storagePrefix + name),
+  };
+  try {
+    if (appearance && storage.getItem("migrated") === null) {
+      const defaults = defaultDisplay.appearance;
+      const background = readBackground();
+      const previous = {
+        "tps:panel-color-unselected": appearance.text,
+        "tps:panel-color-selected": appearance.accent,
+        "tps:panel-color-icon": appearance.icon,
+        "tps:panel-card-color": appearance.card,
+        "tps:panel-card-opacity": appearance.opacity !== defaults.opacity ? Math.round(appearance.opacity * 100) : null,
+        "tps:panel-star-ratio": appearance.twinkle !== defaults.twinkle ? Math.round(appearance.twinkle * 100) : null,
+        "tps:panel-star-speed": appearance.twinkleSpeed !== defaults.twinkleSpeed ? appearance.twinkleSpeed : null,
+        "tps:panel-harness-interval": appearance.iconInterval !== defaults.iconInterval ? appearance.iconInterval : null,
+        "tps:panel-bg-image": background,
+        "tps:panel-bg-transform": background ? JSON.stringify({ scale: appearance.zoom * 100,
+          x: 100 * appearance.backgroundX / (Math.max(1, frame.clientWidth) * appearance.zoom),
+          y: 100 * appearance.backgroundY / (Math.max(1, frame.clientHeight) * appearance.zoom),
+          baked: false }) : null,
+      };
+      for (const [name, value] of Object.entries(previous)) {
+        if (value !== null && storage.getItem(name) === null) storage.setItem(name, String(value));
+      }
+      storage.setItem("migrated", "1");
+    }
+  } catch {
+    // The panel can still display data in a browser with storage disabled.
+  }
+  return storage;
+}
 
 export function readBackground() {
   if (!canPickBackground) return null;

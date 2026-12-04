@@ -8,6 +8,7 @@ import { Current } from "./current.tsx";
 import { usePolling } from "./data.ts";
 import { createLocale, languageName } from "./locale.ts";
 import { useReducedMotion } from "./motion.ts";
+import { OrcaPanel } from "./orca/panel.tsx";
 import { Backdrop, Preferences } from "./preferences.tsx";
 import { Button, palette, styles } from "./ui.tsx";
 import { Usage } from "./usage.tsx";
@@ -16,7 +17,15 @@ import { readBackground } from "./web.ts";
 const appLanguages = defineTranslations({ resources: { en: { name: "TPS Plugin" } } });
 const repository = "https://github.com/jecyxyf/Paseo-TPS-Plugin";
 
-export function Panel({ workspaceId, host, theme }: PluginWorkspacePanelProps) {
+export function Panel(props: PluginWorkspacePanelProps) {
+  const [webFailed, setWebFailed] = useState(false);
+  if (props.layout.platform === "web" && !webFailed) {
+    return <OrcaPanel key={JSON.stringify([props.host.id, props.workspaceId])} {...props} onFailure={() => setWebFailed(true)} />;
+  }
+  return <NativePanel {...props} />;
+}
+
+function NativePanel({ workspaceId, host, theme }: PluginWorkspacePanelProps) {
   const { locale: appLanguage } = useTranslation(appLanguages);
   const settings = useSettings(displaySettings);
   const saved = settings.status === "ready" ? settings.values : defaultDisplay;

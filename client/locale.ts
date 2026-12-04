@@ -22,6 +22,7 @@ const dictionaries: Record<Language, Record<string, string>> = {
 };
 const fallback: Record<string, string> = en;
 export const languageName = (code: Language) => dictionaries[code]["language-name"] || code;
+export const localeStrings = (code: Language) => ({ ...fallback, ...dictionaries[code] });
 
 export function createLocale(language: Language) {
   const dictionary = dictionaries[language];
