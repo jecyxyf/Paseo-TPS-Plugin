@@ -28,16 +28,16 @@ Paseo TPS Plugin 在 Paseo 右侧栏显示 AI 请求的 Token 用量和生成速
 
 在 Paseo 工作区右侧栏的 **文件**、**更改** 旁打开 **TPS**，即可切换 **当前数据**、**个人统计**和 **天梯榜**。
 
-*下方截图来自 Orca TPS Plugin v1.6.8，使用示例数据，用于展示本项目移植的界面与设置。 [上游预览素材](https://github.com/jecyxyf/Orca-TPS-Plugin/tree/v1.6.8/assets/readme/zh-CN)*
+*下方截图使用示例数据，截取自 Paseo TPS Plugin v0.0.2 面板。*
 
 <table>
   <tr>
     <td width="33%" align="center">
-      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/current-data.jpg" width="270" alt="当前数据示例，展示请求卡片与速度指标"><br>
+      <img src="./assets/readme/zh-CN/current-data.jpg" width="270" alt="当前数据示例，展示请求卡片与速度指标"><br>
       <sub><b>当前数据</b></sub>
     </td>
     <td width="33%" align="center">
-      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/personal-stats.jpg" width="270" alt="个人统计示例，展示用量汇总、模型占比条和活跃星图"><br>
+      <img src="./assets/readme/zh-CN/personal-stats.jpg" width="270" alt="个人统计示例，展示用量汇总、模型占比条和活跃星图"><br>
       <sub><b>个人统计</b></sub>
     </td>
     <td width="33%" align="center">
@@ -57,7 +57,7 @@ Paseo TPS Plugin 在 Paseo 右侧栏显示 AI 请求的 Token 用量和生成速
 - 标题栏的 Paseo TPS 图标和星标按钮都可以跳转到 [本项目的 GitHub 仓库](https://github.com/jecyxyf/Paseo-TPS-Plugin)。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/current-data.jpg" width="270" alt="当前数据示例，展示不同工具的请求卡片">
+  <img src="./assets/readme/zh-CN/current-data.jpg" width="270" alt="当前数据示例，展示不同工具的请求卡片">
 </p>
 
 ### 3.2 个人统计
@@ -69,7 +69,7 @@ Paseo TPS Plugin 在 Paseo 右侧栏显示 AI 请求的 Token 用量和生成速
 - 在 Paseo 的 **TPS Plugin** 设置页可调整统计时区，留空时使用本机时区。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/personal-stats.jpg" width="270" alt="个人统计示例，展示汇总、模型占比条和活跃星图">
+  <img src="./assets/readme/zh-CN/personal-stats.jpg" width="270" alt="个人统计示例，展示汇总、模型占比条和活跃星图">
 </p>
 
 ### 3.3 天梯榜
@@ -89,11 +89,11 @@ Paseo TPS Plugin 在 Paseo 右侧栏显示 AI 请求的 Token 用量和生成速
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/theme-settings.jpg" width="270" alt="主题设置示例，展示背景、颜色、卡片样式、星图和图标动作设置"><br>
+      <img src="./assets/readme/zh-CN/theme-settings.jpg" width="270" alt="主题设置示例，展示背景、颜色、卡片样式、星图和图标动作设置"><br>
       <sub><b>主题设置弹窗</b></sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/jecyxyf/Orca-TPS-Plugin/v1.6.8/assets/readme/zh-CN/theme-preview.jpg" width="270" alt="自定义背景、半透明卡片和配色示例"><br>
+      <img src="./assets/readme/zh-CN/theme-preview.jpg" width="270" alt="自定义背景、半透明卡片和配色示例"><br>
       <sub><b>自定义背景与半透明卡片</b></sub>
     </td>
   </tr>
